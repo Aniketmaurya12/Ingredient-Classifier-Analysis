@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingredient Classifier - Veg/Vegan/Non-Veg Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>Ingredient Classifier</h1>
+            </div>
+            <p class="tagline">Discover if your ingredients are Veg, Vegan, or Non-Veg</p>
+        </header>
+
+        <main class="main-content">
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h2>Smart Ingredient Analysis</h2>
+                    <p class="description">
+                        Our advanced ingredient classifier helps you identify whether food products are vegetarian, 
+                        vegan, or non-vegetarian. Simply take a photo of ingredient labels, upload existing photos, 
+                        or manually enter ingredient names to get instant classification results.
+                    </p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-camera"></i>
+                            <h3>Photo Analysis</h3>
+                            <p>Capture or upload ingredient label photos</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-keyboard"></i>
+                            <h3>Manual Input</h3>
+                            <p>Type ingredient names for quick analysis</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Accurate Results</h3>
+                            <p>Get reliable veg/vegan/non-veg classification</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="action-section">
+                <div class="action-buttons">
+                    <button class="action-btn camera-btn" onclick="openCamera()">
+                        <i class="fas fa-camera"></i>
+                        <span>Take Photo</span>
+                    </button>
+                    <button class="action-btn input-btn" onclick="openInputForm()">
+                        <i class="fas fa-keyboard"></i>
+                        <span>Enter Ingredients</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Camera Section -->
+            <section id="camera-section" class="camera-section hidden">
+                <div class="camera-container">
+                    <div class="camera-tabs">
+                        <button id="camera-tab" class="tab-btn active" onclick="switchTab('camera')">
+                            <i class="fas fa-camera"></i>
+                            <span>Camera</span>
+                        </button>
+                        <button id="upload-tab" class="tab-btn" onclick="switchTab('upload')">
+                            <i class="fas fa-upload"></i>
+                            <span>Upload</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Camera Tab -->
+                    <div id="camera-content" class="tab-content active">
+                        <video id="video" autoplay></video>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                        <div class="camera-controls">
+                            <button id="capture-btn" class="capture-btn">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                            <button id="close-camera" class="close-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Upload Tab -->
+                    <div id="upload-content" class="tab-content">
+                        <div class="upload-area" id="upload-area">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3>Upload Ingredient Photo</h3>
+                            <p>Drag and drop your image here or click to browse</p>
+                            <input type="file" id="file-input" accept="image/*" style="display: none;">
+                            <button class="upload-btn" onclick="document.getElementById('file-input').click()">
+                                <i class="fas fa-folder-open"></i>
+                                Choose File
+                            </button>
+                        </div>
+                        <div class="uploaded-image" id="uploaded-image" style="display: none;">
+                            <img id="preview-image" src="" alt="Uploaded image">
+                            <div class="upload-controls">
+                                <button id="analyze-upload-btn" class="analyze-btn">
+                                    <i class="fas fa-search"></i>
+                                    Analyze Image
+                                </button>
+                                <button id="remove-upload-btn" class="close-btn">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button id="close-upload" class="close-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Input Form Section -->
+            <section id="input-section" class="input-section hidden">
+                <div class="input-container">
+                    <h3>Enter Ingredients</h3>
+                    <textarea id="ingredient-input" placeholder="Enter ingredient names separated by commas (e.g., milk, eggs, flour, sugar)"></textarea>
+                    <div class="input-controls">
+                        <button id="analyze-btn" class="analyze-btn">Analyze Ingredients</button>
+                        <button id="close-input" class="close-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section hidden">
+                <div class="results-container">
+                    <h3>Analysis Results</h3>
+                    <div id="result-content" class="result-content"></div>
+                    <button id="new-analysis" class="new-analysis-btn">Analyze Another</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Ingredient Classifier. Made with ❤️ for healthy eating.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
